@@ -29,3 +29,9 @@ Smiley Sans 与思源字体依据 SIL Open Font License 1.1 使用。Smiley Sans
 
 CUTROOM 使用 Python、Node.js、FFmpeg 以及 `requirements.txt`、`package-lock.json`
 中列出的开源依赖。安装器从各自软件源下载依赖；其许可证和版权归各项目所有。
+
+
+## Noto Sans SC（refined-v1 包装字体）
+
+NotoSansSC-VF.ttf 为未修改字体，SHA-256：763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a。
+© 2014–2021 Adobe，保留字体名称 Source。按 SIL Open Font License 1.1 分发。完整许可证与版权声明见 assets/fonts/NotoSansSC-OFL.txt；上游许可来源 https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt 。本包只在栅格化时选择可变字重，不修改字体文件。

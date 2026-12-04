@@ -2,11 +2,11 @@
   "format": 1,
   "product": "CUTROOM",
   "platform": "windows-x64",
-  "version": "0.9.0-beta.83",
+  "version": "1.0.0-beta.1",
   "package": {
-    "name": "CUTROOM-v0.9.0-beta.83-windows-x64.zip",
-    "url": "https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v0.9.0-beta.83/CUTROOM-v0.9.0-beta.83-windows-x64.zip",
-    "sha256": "c0dd170643e54dfa9c4b2173a11b565c47bd55e045bb0b7f040ad986ceeb2f50",
-    "bytes": 115834318
+    "name": "CUTROOM-v1.0.0-beta.1-windows-x64.zip",
+    "url": "https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.1/CUTROOM-v1.0.0-beta.1-windows-x64.zip",
+    "sha256": "23d3a5a036dcf44f290fe9fe413db1ed4e1c61e6a833b6e501c783c8b43877bd",
+    "bytes": 116570085
   }
 }

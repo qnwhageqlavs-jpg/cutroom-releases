@@ -1,3 +1,21 @@
+# CUTROOM v1.0.0-beta.1
+
+Windows 10/11 64 位测试版。第一次安装请下载 CUTROOM-v1.0.0-beta.1-windows-x64.zip，完整解压，依次双击 **安装CUTROOM.bat** 和 **启动CUTROOM.bat**。
+
+**已有 Beta.83 等旧版请联系维护人员升级。** 本版涉及数据库结构变化，已安装旧版的快捷更新会停止。请先保存草稿并等后台处理结束。维护人员备份原程序和任务数据后升级，开放使用前如需回退，应同时恢复升级前的程序和数据库。详见 [维护说明](https://github.com/qnwhageqlavs-jpg/cutroom-releases/blob/main/docs/operations/cutroom-maintenance.md)。
+
+## 本版变化
+
+- 两步新建任务，支持归档和恢复。设置提供首次配置向导和团队脱敏模板。
+- 数字人、竖版广告和横版广告均可选六套整片包装。手动换风格可保留已编辑内容。
+- 选镜时可补充画面要求。粗剪支持调整取段和裁切，部分修改可沿用已有选镜、包装或发布文字。
+- 可拖动抽查成片，根据提示处理问题。技术质检通过后由使用者确认，再导出交付。
+- 可导出 MP4，也可导出剪映专业版 11.6 基础多轨草稿，保留镜头、主声、已选背景音乐和可编辑字幕。精排包装效果以 MP4 为准。
+
+开始使用请看 [操作手册](https://github.com/qnwhageqlavs-jpg/cutroom-releases/blob/main/docs/user-guide/cutroom-user-guide.md)。首次安装后先完成一条短片，并播放导出的 MP4 检查画面和声音。
+
+---
+
 # CUTROOM 0.9.0-beta.83
 
 ## 2026-10-26 同版本修订
