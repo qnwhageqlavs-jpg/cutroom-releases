@@ -6,11 +6,11 @@
 
 普通使用者先看[操作手册中的 WorkBuddy / 豆包接入步骤](../user-guide/cutroom-user-guide.md#agent-mode)。本页供维护人员检查协议、任务库绑定、权限和回滚。
 
-**从实际使用的 CUTROOM 安装目录运行脚本。安装器与豆包启动器支持 `-DatabasePath` 和 `-WorkbenchOrigin`，并把任务库及工作台地址显式传给服务；省略时使用该安装目录的默认库和端口 8765。独立库或自定义端口必须提供这两个参数，避免重装后连到另一份任务库。工具 30 个且任务正确时无需重装。**
+**从实际使用的 CUTROOM 安装目录运行脚本。安装器与豆包启动器支持 `-DatabasePath` 和 `-WorkbenchOrigin`，并把任务库及工作台地址显式传给服务；省略时使用该安装目录的默认库和端口 8765。独立库或自定义端口必须提供这两个参数，避免重装后连到另一份任务库。工具 34 个且任务正确时无需重装。**
 
 ## 1. 能力边界
 
-四个客户端共用同一个 CUTROOM MCP Server 和同一组 30 个工具。当前客户端的模型负责文案分析、重点词和分镜等文本规划；CUTROOM 继续负责素材、任务账本、队列、豆包 TTS、Seedance、FFmpeg、质检和发布包。
+四个客户端共用同一个 CUTROOM MCP Server 和同一组 34 个工具。当前客户端的模型负责文案分析、重点词和分镜等文本规划；CUTROOM 继续负责素材、任务账本、队列、豆包 TTS、Seedance、FFmpeg、质检和发布包。
 
 客户端身份由 MCP 服务端启动参数固定注入：
 
@@ -41,7 +41,7 @@ TTS、Seedance 等付费动作仍要求显式费用确认。状态查询、重�
 .venv\Scripts\python.exe scripts\probe-cutroom-mcp.py --client antigravity
 ```
 
-三条 stdio 探测都必须返回当前身份、`toolCount: 30`、`allowedTaskActionCount: 4` 和 `ok: true`。探针核对产品版本 `0.9.0-beta.84` 和六套活动包装的版本，读取任务列表，并确认新增四个工具对不存在的任务返回 `TASK_NOT_FOUND`。探针默认启动独立进程并使用自动清理的临时空库。该结果验证当前目录和解释器的协议能力，安装后仍需在对应宿主验证连接。豆包工作 HTTP 探测见第 5 节，该探针只查询已运行服务。探测失败时先核对报错对应的版本、依赖或路径，再配置客户端。
+三条 stdio 探测都必须返回当前身份、`toolCount: 34`、`allowedTaskActionCount: 4` 和 `ok: true`。探针核对产品版本 `1.0.0-beta.4` 和八套活动包装的版本，读取任务列表，并确认剪映和手输画面的四个工具对不存在的任务返回 `TASK_NOT_FOUND`。探针默认启动独立进程并使用自动清理的临时空库。该结果验证当前目录和解释器的协议能力，安装后仍需在对应宿主验证连接。豆包工作 HTTP 探测见第 5 节，该探针只查询已运行服务。探测失败时先核对报错对应的版本、依赖或路径，再配置客户端。
 
 ## 3. Codex
 
@@ -96,7 +96,7 @@ WorkBuddy 只修改 `mcpServers.cutroom`：
 1. 打开 WorkBuddy 的连接器或 MCP 管理页面；
 2. 找到 `cutroom`，确认已启用；如出现“信任”提示则确认；
 3. 完全退出并重新打开 WorkBuddy，或重新加载连接器后新建会话；
-4. 调用 `cutroom_get_system_status`，确认 `clientId = workbuddy`、`mcpToolCount = 30`、`allowedTaskActionCount = 4`。
+4. 调用 `cutroom_get_system_status`，确认 `clientId = workbuddy`、`mcpToolCount = 34`、`allowedTaskActionCount = 4`。
 
 若当前会话提示 `Tool ... not found`，但 `mcp.json` 中已有 `cutroom`，优先检查信任状态和会话是否在信任之前创建；不要改用直接导入 `AgentGateway` 作为 MCP 验收结果。
 
@@ -119,7 +119,7 @@ Antigravity 使用与 Codex / WorkBuddy 相同的本地 `stdio` 服务。当前�
 scripts/cutroom_mcp.py --client antigravity --db <已核实的 catalog.sqlite> --workbench-origin <对应工作台地址>
 ```
 
-配置前先运行 `probe-cutroom-mcp.py --client antigravity`。启用或重载连接后，`cutroom_get_system_status` 必须返回 `clientId = antigravity`、`mcpToolCount = 30`，并能读取同一任务库。不要直接编辑宿主私有数据库，也不要把隔离探针的临时空库当作正式连接成功。
+配置前先运行 `probe-cutroom-mcp.py --client antigravity`。启用或重载连接后，`cutroom_get_system_status` 必须返回 `clientId = antigravity`、`mcpToolCount = 34`，并能读取同一任务库。不要直接编辑宿主私有数据库，也不要把隔离探针的临时空库当作正式连接成功。
 
 ## 5. 豆包工作 Agent
 
@@ -141,7 +141,7 @@ $env:CUTROOM_MCP_BEARER_TOKEN = (Get-Content -Raw runtime\mcp\doubao-work.token)
 Remove-Item Env:CUTROOM_MCP_BEARER_TOKEN
 ```
 
-探针必须返回 `clientId: doubao_work`、`toolCount: 30` 和 `ok: true`。然后生成只读配置描述：
+探针必须返回 `clientId: doubao_work`、`toolCount: 34` 和 `ok: true`。然后生成只读配置描述：
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\show-doubao-work-mcp-config.ps1
@@ -166,8 +166,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\show-doubao-work
 
 不要把整段 JSON 粘进单个输入框。成功后确认：
 
-1. 发现 30 个工具；
-2. `cutroom_get_system_status` 返回 `clientId = doubao_work`、`mcpToolCount = 30`、`allowedTaskActionCount = 4`；
+1. 发现 34 个工具；
+2. `cutroom_get_system_status` 返回 `clientId = doubao_work`、`mcpToolCount = 34`、`allowedTaskActionCount = 4`；
 3. 客户端重启后仍能读取同一 CUTROOM 任务。
 
 如果豆包工作连接失败：
@@ -185,7 +185,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\show-doubao-work
 
 `cutroom_get_system_status` 的成功结果明确包含：
 
-- `mcpToolCount = 30` 与 `mcpTools`：MCP 真实工具总数和完整清单；
+- `mcpToolCount = 34` 与 `mcpTools`：MCP 真实工具总数和完整清单；
 - `allowedTaskActionCount = 4` 与 `allowedTaskActions`：`cutroom_start_task_action` 接受的四种动作；
 - `agentActions`：为兼容旧客户端保留，含义仍是允许动作，不是 MCP 工具。
 
@@ -233,7 +233,7 @@ http://127.0.0.1:8765/#/tasks/<task-id>
 
 新增cutroom_get_packaging_request(task_id, request_id)和cutroom_submit_packaging_result(task_id, request_id, response)。从cutroom_get_task的packagingSuggestion取得待处理请求；领取结果包含本次请求冻结的提示词、有限上下文和输出Schema。客户端身份由启动参数固定，不能在工具入参伪造。提交只生成建议草案，四道人审门禁仍在网页；过期、取消、输入变化的结果不应用。用户可以在05页取消等待后重发。
 
-本版共30个工具，允许的任务动作仍4个。旧安装若只返回12、14或26个工具，应先核对实际源码/数据库/宿主会话，不能把旧服务当新候选。
+本版共34个工具，允许的任务动作仍4个。旧安装若只返回12、14、26或30个工具，应先核对实际源码/数据库/宿主会话，不能把旧服务当新候选。
 
 隔离候选使用候选工作树内的脚本，显式指定库及网页来源（从该工作树执行）：
 
@@ -241,13 +241,20 @@ http://127.0.0.1:8765/#/tasks/<task-id>
 python scripts/cutroom_mcp.py --client codex --db runtime/product-acceptance/catalog.sqlite --workbench-origin http://127.0.0.1:8788
 ```
 
-这不会更改全局安装配置，但启动服务会迁移指定数据库，不能把启动服务当只读检查。省略参数仍使用原默认workbench库及8765。2026-09-29的schema75/14工具候选和schema39/12工具旧安装仅是历史快照；当前候选协议为30工具，已安装环境须按实际配置、运行进程和客户端状态另行核验。P09真实调用由05页的显式费用确认形成技术执行许可，绑定本次任务、请求、当前协议版本/哈希、输入摘要和实际模型配置；不依赖维护人员手填全局批准JSON。领取与返回仍校验冻结协议和当前输入。该许可不批准包装内容、素材版权、观看或发布，也不把测试回执当正式批准。
+这不会更改全局安装配置，但启动服务会迁移指定数据库，不能把启动服务当只读检查。省略参数仍使用原默认workbench库及8765。2026-09-29的schema75/14工具候选和schema39/12工具旧安装仅是历史快照；当前候选协议为34工具，已安装环境须按实际配置、运行进程和客户端状态另行核验。P09真实调用由05页的显式费用确认形成技术执行许可，绑定本次任务、请求、当前协议版本/哈希、输入摘要和实际模型配置；不依赖维护人员手填全局批准JSON。领取与返回仍校验冻结协议和当前输入。该许可不批准包装内容、素材版权、观看或发布，也不把测试回执当正式批准。
 
 ## 10. 编辑、节奏与补拍工具
 
-除原有14个任务、规划、包装和作业工具，当前还提供16个工具：文字修改草稿的提出、读取、取消、应用和撤销；节奏建议的生成、读取、差异预览和镜头定位；补拍清单的生成、读取和导出；剪映工程状态/导出；手输画面要求读取/保存。它们只覆盖服务端允许的修改和建议流程，不能代替网页四道人审门禁。应用或撤销文字修改需要用户明确确认，并核验任务版本；生成建议会保存草稿，不应当作纯只读查询。剪映导出只在任务身份、当前版本和素材前置条件通过后生成 ZIP，不自动写入剪映草稿目录；手输画面要求只改变本地推荐条件，不改原稿、配音或已确认镜头。
+除下文的 4 个导演工具和原有 14 个任务、规划、包装和作业工具，还提供 16 个工具：文字修改草稿的提出、读取、取消、应用和撤销；节奏建议的生成、读取、差异预览和镜头定位；补拍清单的生成、读取和导出；剪映工程状态/导出；手输画面要求读取/保存。它们只覆盖服务端允许的修改和建议流程，不能代替网页四道人审门禁。应用或撤销文字修改需要用户明确确认，并核验任务版本；生成建议会保存草稿，不应当作纯只读查询。剪映导出只在任务身份、当前版本和素材前置条件通过后生成 ZIP，不自动写入剪映草稿目录；手输画面要求只改变本地推荐条件，不改原稿、配音或已确认镜头。
 
 保存或清除画面要求前，先调用 `cutroom_get_manual_visual_request`，将返回的 `manualRequestRevision` 传给 `cutroom_set_manual_visual_request` 的 `expected_digest`。收到 `MANUAL_VISUAL_REQUEST_CHANGED` 时，重新读取当前要求再决定是否提交。MCP 候选提供素材和源片段标识、时码与可用状态。素材标题、描述、标签和详细观察在工作台查看。
+
+独立工作台任务可以直接接续，保留原模式和锁定文案。独立任务的上下文不提供素材路径或提交规划的模板。原有 Agent 专用的规划提交和任务动作仍有模式限制。
+
+1. 核对任务后查包装和历史版本。数字人竖屏、实拍竖屏和实拍横屏各可选 8 套风格，以 `availableSuites` 为准。授权画面可读取开、中、尾三张本地净帧。数字人和受限素材只返回脱敏摘要。
+2. 免费逐镜调整先用默认预览，说明 `diff_ledger` 中的本镜和邻镜变化。确认后携带原 `plan_id`、`expected_revision`、`shot_id` 和相同参数传 `confirm=true`，另存新草稿。恢复原案用 `restore_ai`，会清除本镜手动锁。
+3. 智能包装先指定稳定的 `request_id` 做默认预检，说明模型、风格、隐私、可得费用及调用次数。费用未知不填零，无需金额配置。用户明确授权付费后，带回相同输入和 `scope_digest`，传 `dry_run=false` 与 `confirm_paid=true`。最多一次策划和一次允许的云端复核。数字人或受限素材只做一次脱敏策划，复核留在本机。重复请求查原作业，失败或结果未知不自动重发。
+4. 导出剪映 11.6 前核对 `latestPackagingPlanId` 和 `confirmedPackagingPlanId`。若 `draftPendingConfirmation=true`，请先在工作台确认目标版本，已有确认方案优先。导出包需在剪映中人工复核。
 
 当前完整工具清单如下：
 
@@ -257,14 +264,15 @@ python scripts/cutroom_mcp.py --client codex --db runtime/product-acceptance/cat
 | 规划、包装与作业 | `cutroom_submit_planning_artifact`、`cutroom_get_packaging_request`、`cutroom_submit_packaging_result`、`cutroom_start_task_action`、`cutroom_get_job`、`cutroom_cancel_job`、`cutroom_resume_job` |
 | 受控修改 | `cutroom_propose_edit`、`cutroom_get_edit_proposal`、`cutroom_cancel_edit_proposal`、`cutroom_apply_edit_proposal`、`cutroom_undo_edit_proposal` |
 | 节奏与补拍 | `cutroom_build_rhythm_advice`、`cutroom_get_rhythm_advice`、`cutroom_preview_rhythm_edit`、`cutroom_locate_rhythm_suggestion`、`cutroom_build_reshoot_list`、`cutroom_get_reshoot_list`、`cutroom_export_reshoot_list` |
-| Beta.84 剪映与手输画面 | `cutroom_get_jianying_export`、`cutroom_export_jianying_project`、`cutroom_get_manual_visual_request`、`cutroom_set_manual_visual_request` |
+| 导演与逐镜调整 | `cutroom_get_director_packaging`、`cutroom_get_shot_keyframes`、`cutroom_edit_director_shot`、`cutroom_start_director_packaging` |
+| 剪映与手输画面 | `cutroom_get_jianying_export`、`cutroom_export_jianying_project`、`cutroom_get_manual_visual_request`、`cutroom_set_manual_visual_request` |
 
 剪映回执的下载链接包含 `export_id`，打开旧回执会下载对应的工程包。工作台旧链接省略该参数时，下载最新通过完整性校验的包。同一请求编号在处理期间返回 `REQUEST_IN_PROGRESS`，持有进程退出或 30 分钟租约过期后可用同一编号重试。结果链接仅列出任务范围内的成片、已登记交付文件和已校验剪映包。
 
-验收时比较 `tools/list` 的30个工具与状态中的 `mcpTools`，同时核对独立的4个 `allowedTaskActions`、`productVersion = 0.9.0-beta.84` 与6套活动包装概况。工具数量相同仍不足以证明源码版本、数据库或宿主绑定相同，仍需核验配置路径、实际运行进程和任务库。
+验收时比较 `tools/list` 的34个工具与状态中的 `mcpTools`，同时核对独立的4个 `allowedTaskActions`、`productVersion = 1.0.0-beta.4` 与8套活动包装概况。工具数量相同仍不足以证明源码版本、数据库或宿主绑定相同，仍需核验配置路径、实际运行进程和任务库。
 
-## 11. beta78 实际绑定与更新边界（2026-10-20）
+## 11. 历史记录 · beta78 当时的绑定与更新边界（2026-10-20）
 
-Codex 当前会话已通过正式安装的系统状态调用：26工具、4类动作、schema96，正式数据库可用；实际注册路径指向安装目录及8792，不再依赖旧开发解释器。状态本身不含发行版本，部署核验仍需安装清单和配置路径。
+当时的 Codex 会话已通过正式安装的系统状态调用：26工具、4类动作、schema96，正式数据库可用；实际注册路径指向安装目录及8792，不再依赖旧开发解释器。状态本身不含发行版本，部署核验仍需安装清单和配置路径。
 
-独立任务的 get_task 可读，get_result_links 仍限 Agent 模式；此限制不能当作独立产品交付失败。新配音恢复、换底片、转写修复不要求立刻新增MCP工具：先保持安装和现有协议兼容；新增写操作须接相同后台版本/费用/结果未知/重复请求规则，再增量验证。不得用MCP代替真实人工批准。其他客户端未在本轮实际重新打开，协议级证据不能冒充宿主联调。
+当时独立任务的 get_task 可读，get_result_links 仍限 Agent 模式；此限制不能当作独立产品交付失败。新配音恢复、换底片、转写修复不要求立刻新增MCP工具：先保持安装和现有协议兼容；新增写操作须接相同后台版本/费用/结果未知/重复请求规则，再增量验证。不得用MCP代替真实人工批准。其他客户端未在本轮实际重新打开，协议级证据不能冒充宿主联调。

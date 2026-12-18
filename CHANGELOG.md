@@ -1,3 +1,16 @@
+# CUTROOM v1.0.0-beta.4
+
+2026 年 12 月 18 日 · Windows 10/11 64 位 · 预发布版
+
+[下载程序 ZIP](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.4/CUTROOM-v1.0.0-beta.4-windows-x64.zip) · [版本说明、Skill 和校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.4) · [安装与使用](docs/user-guide/cutroom-user-guide.md)
+
+- 工作台按「文案与声音 → 定分镜 → 调包装 → 审片与导出」四步制作。原数字人混剪入口现为「口播剪辑」，广告路线使用「实拍混剪」。
+- 修复剪映专业版 11.6 横版分屏部分镜头上下黑底和画面异常裁切。请在剪映中打开草稿，检查构图和转场，再保存重开。
+- 提供 8 套整片包装风格、34 个 MCP 工具和可选的 cutroom Skill v2.0.3。
+- 任务库恢复工具支持第 102 版数据库。已有旧版用户请先保存草稿，等后台任务结束，由维护人员备份后升级。
+
+---
+
 # CUTROOM v1.0.0-beta.1
 
 Windows 10/11 64 位测试版。第一次安装请下载 CUTROOM-v1.0.0-beta.1-windows-x64.zip，完整解压，依次双击 **安装CUTROOM.bat** 和 **启动CUTROOM.bat**。
