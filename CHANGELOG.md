@@ -1,3 +1,19 @@
+# CUTROOM v1.0.0-beta.16
+
+2026 年 12 月 29 日 · Windows 10/11 64 位 · 预发布版
+
+[下载程序 ZIP](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip) · [安装包 SHA-256](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip.sha256) · [版本说明与附件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.16) · [安装与使用](docs/user-guide/cutroom-user-guide.md)
+
+- AI 总导演 2.0 在所选风格内安排整片重点。逐镜微调后可先查看本镜排版，再生成整片预览，核对前后镜衔接和声音。
+- 修复了混合素材任务中单镜预览取错画面、末镜无法打开的问题。智能包装会更明确地要求模型核对分段范围和每镜选项，未通过校验时保留旧方案。
+- 切换风格后，请查看普通字幕和重点数字。「纸墨叙事」在浅色纸面上会加深强调字。「瑞士网格」在浅色块上会改用深色字。装饰色和字色可能不同。
+- Windows 短暂占用视频文件时，程序会再尝试保存同一文件。若仍失败，请关闭正在播放该文件的窗口，检查缓存目录是否可写。无需重新发起智能包装。
+- 调整部分包装中文字底色的质检，减少误报。修复口播成片导出 MP4 时因渲染程序校验导致的误拦截。已审片的内容发生变化时，仍需重新核对当前版本。
+- 旧成片与新包装分别显示版本。两种格式都需要时，先点「导出 MP4 发布包」，等到「交付包已导出」后再导出剪映工程。剪映草稿以专业版 11.6 为兼容目标，在 12.1 中请对照同版成片核对文字、底板和转场。
+- Beta 4 暂不建议自行升级。使用指定 Beta 10 至 Beta 15 测试包时，请按[手动升级步骤](docs/user-guide/cutroom-user-guide.md#upgrade)，使用新解压目录的升级工具和新版 ZIP。工作台无需安装 Skill。
+
+---
+
 # CUTROOM v1.0.0-beta.4
 
 2026 年 12 月 18 日 · Windows 10/11 64 位 · 预发布版
