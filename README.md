@@ -11,7 +11,7 @@ v1.0.0-beta.16 预发布版 · 2026 年 12 月 29 日 · Windows 10 / 11
 | 你的情况 | 怎么开始 |
 | --- | --- |
 | 第一次安装 | 将 ZIP 完整解压到固定、可写的目录，联网双击 `安装CUTROOM.bat`。安装完成后双击 `启动CUTROOM.bat`。[安装与校验](docs/user-guide/cutroom-user-guide.md#install) |
-| 正在用 Beta 4 | 请先保留原目录和任务，联系维护人员核验。本次复验时后台进程检查未通过，暂不建议自行升级。[查看说明](docs/user-guide/cutroom-user-guide.md#upgrade) |
+| 正在用 Beta 4 | 仅支持公开原版。先备份，等渲染和导出结束，退出工作台和关联助手，再按手册原位升级。若进程检查失败，请保留原目录。[查看说明](docs/user-guide/cutroom-user-guide.md#upgrade) |
 | 正在用 Beta 10 至 Beta 15 测试版 | 仅指定安装包可升级。先备份并退出工作台，保留 ZIP，另解压到新目录。从**新目录**运行 `产品更新升级.bat`，选择**原安装目录**，再选 **2** 并指定新版 ZIP。[查看升级步骤](docs/user-guide/cutroom-user-guide.md#upgrade) |
 
 > 本版请用下载的 ZIP 手动升级。软件内查新可能仍显示旧版。请勿直接覆盖原目录。已用过同版本号内测包的用户，请先[核对安装包](docs/user-guide/cutroom-user-guide.md#checksum)。

@@ -6,7 +6,9 @@
 
 ## v1.0.0-beta.16 预发布版
 
-本次预发布使用[程序原包](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip)和[同名校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip.sha256)手动升级。升级器仅识别校验通过的 Beta 4 公开原版和指定 Beta 10 至 Beta 15 测试包。Beta 10 任务库副本已通过升级和重开检查。Beta 4 复验两次在 `PROCESS_CHECK` 停下，暂不建议在用户原目录操作。先在副本验证升级、历史任务和回退。软件内查新可能仍显示旧版。请勿手动覆盖或搬移原安装目录。
+本次预发布使用[程序原包](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip)和[同名校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip.sha256)手动升级。升级器仅识别校验通过的 Beta 4 公开原版和指定 Beta 10 至 Beta 15 测试包。本机 Beta 4 和 Beta 10 副本已通过升级与重开检查。Beta 4 在渲染期间两次停在 `PROCESS_CHECK`，空闲复验通过，尚未确定前两次中止的具体原因。先在副本验证升级、历史任务和回退。软件内查新可能仍显示旧版。请勿手动覆盖或搬移原安装目录。
+
+**迁移后请单独验证旧成片能否再次导出。** 本次跨目录复验中，旧成片和素材内容一致，音乐、音效和字体的路径或修改时间发生变化，旧成片未通过导出前校验。请保留原目录、旧成片和已有交付包，核对关联文件及素材记录。需要生成新版本时，重新预览、生成成片、完整审片并导出。请勿沿用旧版审批或改写校验记录。
 
 如已使用同版本号的 Beta 16 内测包，请先[核对发布 ZIP 的摘要](../user-guide/cutroom-user-guide.md#checksum)。若摘要不同，请另行核实迁移条件，不要直接覆盖。
 
