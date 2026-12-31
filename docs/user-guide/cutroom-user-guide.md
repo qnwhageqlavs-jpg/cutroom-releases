@@ -1,15 +1,15 @@
-# CUTROOM 操作手册 · v1.0.0-beta.16
+# CUTROOM 操作手册 · v1.0.0-beta.18
 
-[下载 Windows x64 程序](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip) · [安装与升级](#install) · [四步剪辑](#workflow) · [高清导出](#checklist) · [连接助手](#agent-mode) · [遇到问题](#troubleshooting)
+[下载 Windows x64 程序](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip) · [安装与升级](#install) · [四步剪辑](#workflow) · [高清导出](#checklist) · [连接助手](#agent-mode) · [遇到问题](#troubleshooting)
 
-这份手册适用于 Windows 版 CUTROOM v1.0.0-beta.16。工作台右上角的「帮助与反馈 → 使用手册」可按关键词搜索。仍在使用旧五步界面时，请查阅 [beta.1 原版手册](https://github.com/qnwhageqlavs-jpg/cutroom-releases/blob/v1.0.0-beta.1/docs/user-guide/cutroom-user-guide.md)。
+这份手册适用于 Windows 版 CUTROOM v1.0.0-beta.18。工作台右上角的「帮助与反馈 → 使用手册」可按关键词搜索。仍在使用旧五步界面时，请查阅 [beta.1 原版手册](https://github.com/qnwhageqlavs-jpg/cutroom-releases/blob/v1.0.0-beta.1/docs/user-guide/cutroom-user-guide.md)。
 
 <a id="install"></a>
 ## 一、首次安装与旧版升级
 
 **首次安装**需要 Windows 10 或 11 的 64 位电脑。先用一条 15 到 30 秒的短片熟悉流程。
 
-1. 从[本版发行页](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.16)下载 `CUTROOM-v1.0.0-beta.16-windows-x64.zip`，核对同名 SHA-256 校验文件。GitHub 的 Source code 归档不含安装程序。
+1. 从[本版发行页](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.18)下载 `CUTROOM-v1.0.0-beta.18-windows-x64.zip`，核对同名 SHA-256 校验文件。GitHub 的 Source code 归档不含安装程序。
 2. 将压缩包完整解压到固定、可写的目录。在解压后的文件夹里找到安装和启动文件。
 3. 保持联网，双击 **安装CUTROOM.bat**。等待必要组件安装完成，再双击 **启动CUTROOM.bat**。浏览器打开工作台后即可使用。
 4. 以后直接双击 **启动CUTROOM.bat**。在企业电脑上请保留日常安全设置，试用时检查能否正常安装、关闭重启和找回任务。
@@ -19,30 +19,29 @@
 <details>
 <summary>如何检查下载文件是否完整</summary>
 
-在下载文件所在文件夹打开 PowerShell，运行以下命令，核对结果与[安装包校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip.sha256)中的 64 位摘要是否一致。字母大小写不影响结果。
+在下载文件所在文件夹打开 PowerShell，运行以下命令，核对结果与[安装包校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip.sha256)中的 64 位摘要是否一致。字母大小写不影响结果。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath ".\CUTROOM-v1.0.0-beta.16-windows-x64.zip"
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\CUTROOM-v1.0.0-beta.18-windows-x64.zip"
 ```
 
-本版发布 ZIP 的 SHA-256 为 `561148b90b30c1cd36ff2f9bc06ff6603bee341d46e85c252b44bcd20f4bc97f`。若不一致，请暂停安装，重新下载后再核对。
+本版发布 ZIP 的 SHA-256 为 `6b7377290411084d2517e933af9e97c3392b6559aa564180d174c38a0b593163`。若不一致，请暂停安装，重新下载后再核对。
 
 </details>
 
 <a id="upgrade"></a>
-### 保留旧任务，手动升级
+### 保留旧任务，在线升级
 
-**Beta 4 公开原版请在电脑空闲时升级。** 本机有渲染任务时，两次升级都停在后台进程检查（`PROCESS_CHECK`）。任务结束、退出相关程序后，同一副本升级成功。升级前请先备份，切勿把新包覆盖到原目录。
+**[下载旧版专用在线升级工具](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-Upgrade-Beta18.bat)**　·　[查看升级工具 SHA-256](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-Upgrade-Beta18.bat.sha256)
 
-下列步骤适用于通过完整性检查的 Beta 4 公开原版及指定 Beta 10 至 Beta 15 测试包。本次已验证 Beta 4 和 Beta 10 的旧任务可在升级后重开。其他来源请先联系维护人员核对。软件内查新可能仍显示旧版，本次请用下载的 ZIP 升级。
+升级前保存草稿，等待任务结束，退出已连接的助手和预览播放器，备份重要素材与配置。请保留原安装目录和素材位置。
 
-**已经装过 Beta 16 内测包？** 同一个版本号可能对应不同文件。先按[校验步骤](#checksum)检查当时下载的 ZIP。校验值一致就无需重复升级。若不一致或原 ZIP 已丢失，请保留现有目录和任务，联系维护人员。不要用同版本号的包直接覆盖。
+1. Beta10、Beta16、Beta17 指定安装包首次接入时，请将 CUTROOM-Upgrade-Beta18.bat 保存到可写文件夹并双击。它会下载指定的 Beta18 安装包，核对文件后自动解压并升级。旧菜单可能仍显示“已是最新”。检测到多个安装目录或找不到桌面入口时，按提示选择原安装目录。
+2. 已安装 Beta18 的同事，以后双击原安装目录的「产品更新升级.bat」。有兼容新版时会自动下载、校验、备份并升级，无需选择文件或输入 Y。平时启动工作台只查新。
+3. 若提示助手占用，请保存工作，断开提示中的 CUTROOM 连接，或从托盘退出对应助手。程序会自动复查，超时后可再次双击。无需批量关闭 Python 进程。
+4. 升级完成后，从原桌面图标打开并核对版本、任务、声音和配置。遇到校验失败请保留原安装并联系维护人员，切勿用新文件覆盖旧目录。
 
-1. 保存草稿，等后台任务全部结束，退出工作台、关联助手和播放成片的程序，备份原程序、任务库、配置及素材。
-2. 保留下载的 ZIP，另行解压到一个新目录。**不要覆盖或搬动原安装目录。** 需要保留旧任务时，请用升级工具在原位置升级。只把任务库复制到新目录，可能导致旧成片无法再次导出。
-3. 从**新目录**双击 `产品更新升级.bat`。弹出文件夹选择框时，选**原安装目录**，里面应有 `启动CUTROOM.bat`。
-4. 选 **2「选择已下载的新版安装 ZIP」**，在文件选择框选刚才下载的 ZIP。核对版本和目录后输入 `Y`。
-5. 升级完成后，从原安装目录启动，检查版本、旧任务、素材、声音和已有交付。若使用了 AI 助手，请重新连接并核对同一条旧任务。若版本不支持、程序被修改或无法确认占用，请保留原目录，联系维护人员按[维护说明](../operations/cutroom-maintenance.md)处理。不要用旧程序打开已升级的任务库。
+若已下载完整 ZIP，保留原名，在旁边解压到新目录，双击新目录里的「产品更新升级.bat」。其他版本或本地程序有改动时请先核实是否兼容。
 
 <a id="models"></a>
 ## 二、准备账号和素材
@@ -116,7 +115,7 @@ Windows 短暂占用视频文件时，程序会再尝试保存同一文件。若
 
 1. 将 Skill 压缩包中的 `cutroom` 文件夹放入所用助手的技能目录。展开后应直接看到 `SKILL.md` 和 `references`。重新打开会话。
 2. 按[客户端操作手册](../operations/cutroom-agent-mcp-clients.md)从本次安装目录接入。Codex、WorkBuddy 和 Antigravity 使用本地 stdio，豆包工作使用本机 HTTP 服务。独立任务库需要核对数据库路径及工作台地址。
-3. 新建对话，先让助手只读取系统状态和当前已知任务。应看到产品版本 `1.0.0-beta.16`、34 个工具、4 个允许的任务动作和 8 套风格。核对任务标题和编号与网页一致后，再继续。
+3. 新建对话，先让助手只读取系统状态和当前已知任务。应看到产品版本 `1.0.0-beta.18`、34 个工具、4 个允许的任务动作和 8 套风格。核对任务标题和编号与网页一致后，再继续。
 
 <a id="mcp-workbuddy"></a>
 <a id="mcp-doubao"></a>

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "product": "CUTROOM",
+  "platform": "windows-x64",
+  "version": "1.0.0-beta.18",
+  "manifest_sha256": "7c583ebe0158620d9e3a3e9c7d0960c14336c22b6293f8ff596c2282e1ea45f1",
+  "from_versions": [
+    "1.0.0-beta.10",
+    "1.0.0-beta.16",
+    "1.0.0-beta.17"
+  ],
+  "from_manifest_sha256": [
+    "4a36d062837abb99eae47e7fc0a9055ff3a5b4b5ba30b1b60f47e5a3cdeeff59",
+    "57783db9aa5119d26bc13592182c745956e167586baf9efe4862850f3652fa0e",
+    "cd6071e50c863da31dfb3d9271baf7363f4170b936de645c928d8500b6cb8aae"
+  ],
+  "update_compatibility": "68014ea26aeead03429b89171ee3985b68f55637b3f1861f0953ef18284fc289",
+  "package": {
+    "name": "CUTROOM-v1.0.0-beta.18-windows-x64.zip",
+    "bytes": 118217625,
+    "sha256": "6b7377290411084d2517e933af9e97c3392b6559aa564180d174c38a0b593163",
+    "url": "https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip"
+  }
+}

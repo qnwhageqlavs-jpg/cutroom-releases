@@ -43,7 +43,7 @@ TTS、Seedance 等付费动作仍要求显式费用确认。状态查询、重�
 .venv\Scripts\python.exe scripts\probe-cutroom-mcp.py --client antigravity
 ```
 
-三条 stdio 探测都必须返回当前身份、`toolCount: 34`、`allowedTaskActionCount: 4` 和 `ok: true`。探针核对产品版本 `1.0.0-beta.16` 和八套活动包装的版本，读取任务列表，并确认剪映和手输画面的四个工具对不存在的任务返回 `TASK_NOT_FOUND`。探针默认启动独立进程并使用自动清理的临时空库。该结果验证当前目录和解释器的协议能力，安装后仍需在对应宿主验证连接。豆包工作 HTTP 探测见第 5 节，该探针只查询已运行服务。探测失败时先核对报错对应的版本、依赖或路径，再配置客户端。
+三条 stdio 探测都必须返回当前身份、`toolCount: 34`、`allowedTaskActionCount: 4` 和 `ok: true`。探针核对产品版本 `1.0.0-beta.18` 和八套活动包装的版本，读取任务列表，并确认剪映和手输画面的四个工具对不存在的任务返回 `TASK_NOT_FOUND`。探针默认启动独立进程并使用自动清理的临时空库。该结果验证当前目录和解释器的协议能力，安装后仍需在对应宿主验证连接。豆包工作 HTTP 探测见第 5 节，该探针只查询已运行服务。探测失败时先核对报错对应的版本、依赖或路径，再配置客户端。
 
 ## 3. Codex
 
@@ -271,7 +271,7 @@ python scripts/cutroom_mcp.py --client codex --db runtime/product-acceptance/cat
 
 剪映回执的下载链接包含 `export_id`，打开旧回执会下载对应的工程包。工作台旧链接省略该参数时，下载最新通过完整性校验的包。同一请求编号在处理期间返回 `REQUEST_IN_PROGRESS`，持有进程退出或 30 分钟租约过期后可用同一编号重试。结果链接仅列出任务范围内的成片、已登记交付文件和已校验剪映包。
 
-验收时比较 `tools/list` 的34个工具与状态中的 `mcpTools`，同时核对独立的4个 `allowedTaskActions`、`productVersion = 1.0.0-beta.16` 与8套活动包装概况。工具数量相同仍不足以证明源码版本、数据库或宿主绑定相同，仍需核验配置路径、实际运行进程和任务库。
+验收时比较 `tools/list` 的34个工具与状态中的 `mcpTools`，同时核对独立的4个 `allowedTaskActions`、`productVersion = 1.0.0-beta.18` 与8套活动包装概况。工具数量相同仍不足以证明源码版本、数据库或宿主绑定相同，仍需核验配置路径、实际运行进程和任务库。
 
 ## 11. 历史记录 · beta78 当时的绑定与更新边界（2026-10-20）
 

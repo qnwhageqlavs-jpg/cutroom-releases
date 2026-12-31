@@ -1,20 +1,18 @@
 # CUTROOM｜用文案和本地素材制作短视频
 
-**[下载 CUTROOM Beta 16（Windows 64 位，约 118 MB）](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip)**
+**[下载旧版专用在线升级工具](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-Upgrade-Beta18.bat)**　·　[首次安装，下载 Windows 64 位程序](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip)
 
-v1.0.0-beta.16 预发布版 · 2026 年 12 月 29 日 · Windows 10 / 11
+v1.0.0-beta.18 预发布版 · Windows 10 / 11
 
-[发行说明与附件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.16) · [SHA-256 校验文件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.16/CUTROOM-v1.0.0-beta.16-windows-x64.zip.sha256) · [操作手册](docs/user-guide/cutroom-user-guide.md) · [常见问题](docs/user-guide/cutroom-user-guide.md#troubleshooting)
-
-请下载 `CUTROOM-v1.0.0-beta.16-windows-x64.zip`。绿色 Code 按钮和 Source code 归档里只有仓库文档。
+[发行说明与附件](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/tag/v1.0.0-beta.18) · [安装包 SHA-256](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip.sha256) · [操作手册](docs/user-guide/cutroom-user-guide.md) · [常见问题](docs/user-guide/cutroom-user-guide.md#troubleshooting)
 
 | 你的情况 | 怎么开始 |
 | --- | --- |
-| 第一次安装 | 将 ZIP 完整解压到固定、可写的目录，联网双击 `安装CUTROOM.bat`。安装完成后双击 `启动CUTROOM.bat`。[安装与校验](docs/user-guide/cutroom-user-guide.md#install) |
-| 正在用 Beta 4 | 仅支持公开原版。先备份，等渲染和导出结束，退出工作台和关联助手，再按手册原位升级。若进程检查失败，请保留原目录。[查看说明](docs/user-guide/cutroom-user-guide.md#upgrade) |
-| 正在用 Beta 10 至 Beta 15 测试版 | 仅指定安装包可升级。先备份并退出工作台，保留 ZIP，另解压到新目录。从**新目录**运行 `产品更新升级.bat`，选择**原安装目录**，再选 **2** 并指定新版 ZIP。[查看升级步骤](docs/user-guide/cutroom-user-guide.md#upgrade) |
+| 旧版首次升级到 Beta18 | [下载旧版专用在线升级工具](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-Upgrade-Beta18.bat)，保存到本机并双击一次，不用手动下载 ZIP。[升级说明](docs/user-guide/cutroom-user-guide.md#upgrade) |
+| 已装 Beta18，以后更新 | 双击原安装目录中的 `产品更新升级.bat`。有兼容新版时自动下载、校验、备份并升级。 |
+| 第一次安装 | 下载[程序 ZIP](https://github.com/qnwhageqlavs-jpg/cutroom-releases/releases/download/v1.0.0-beta.18/CUTROOM-v1.0.0-beta.18-windows-x64.zip)，完整解压到可写的固定位置，双击 `安装CUTROOM.bat`。完成后用桌面图标启动。 |
 
-> 本版请用下载的 ZIP 手动升级。软件内查新可能仍显示旧版。请勿直接覆盖原目录。已用过同版本号内测包的用户，请先[核对安装包](docs/user-guide/cutroom-user-guide.md#checksum)。
+> 升级前保存草稿，等待任务结束，退出已连接的助手和预览播放器，备份重要素材与配置。请保留原安装目录和素材位置。若提示助手占用，请保存工作，断开提示中的 CUTROOM 连接，或从托盘退出对应助手。程序会自动复查，超时后可再次双击。无需批量关闭 Python 进程。 不要用解压文件覆盖原目录。绿色 Code 按钮及 Source code 归档只含公开文档。
 
 ## 选一条路线开始
 
